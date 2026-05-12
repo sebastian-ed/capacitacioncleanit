@@ -464,13 +464,16 @@
       "Base común: observar sector, elegir kit, usar EPP, trabajar de arriba hacia abajo, limpiar puntos de contacto, hacer piso al final y controlar antes de retirarse."
     ];
     const map = {
-      altos: "Kit paredes/altos/palier: plumero o extensible, paños limpios, producto neutro o multiuso, limpiavidrios si hay vidrios, bolsa chica para residuos sueltos.",
-      hall: "Kit hall: paños, limpiavidrios, producto multiuso, escoba/recogedor, mopa o trapo de piso, bolsa y cartel de piso mojado si corresponde.",
-      ascensor: "Kit ascensor: paño seco y húmedo, multiuso compatible, limpiavidrios si hay espejo/acero, desinfectante aplicado en paño y mopa bien escurrida.",
-      escaleras: "Kit escaleras: escoba o cepillo, recogedor, bolsa, paño para barandas, producto neutro/desinfectante y cartel de piso mojado.",
-      pisos: "Kit pisos: escoba, recogedor, balde, agua limpia, producto compatible, mopa/trapo/lampazo y cartel de piso mojado.",
-      residuos: "Kit residuos: guantes, bolsas, paño para tacho, producto compatible, recogedor y criterio: lo dudoso no se tira sin consultar.",
-      escritorios: "Kit escritorios/mesas: paños limpios, producto compatible, bolsa chica y criterio profesional: no revisar papeles, dinero, llaves ni objetos personales."
+      altos: "Paredes/techos/palier: globo o telescópico, plumero, paño seco, paño apenas húmedo y microfibra. Sin químico habitual; no mojar paredes sin validar material.",
+      hall: "Hall/acceso: paños, microfibra, limpiavidrios o detergente diluido si hay vidrio, escoba, pala, balde, trapo/secador, bolsa y perfume de piso si corresponde.",
+      ascensor: "Ascensor: Wood/Steel Shine para metal, detergente neutro o multiuso suave, microfibra, pulverizador, ballerina y desinfectante aplicado sobre paño para botonera.",
+      escaleras: "Escaleras: escoba, pala, bolsa, paño para barandas, detergente diluido para piso, trapo o mopa bien escurrida y cartel de piso mojado.",
+      pisos: "Pisos: detergente + perfume/aromatizante, trapo de piso, secador, escoba, pala, balde, cabo y agua limpia. Primero barrer; después lavar o trapear.",
+      vidrios: "Vidrios/espejos: detergente diluido, corderito, secador de vidrios, microfibra y pulverizador. Terminar bordes con microfibra seca.",
+      escritorios: "Escritorios/mesas: Wood + microfibra para madera; producto neutro o detergente diluido para melamina, fórmica, plástico o metal. No tocar ni ordenar documentación.",
+      banos: "Baños: guantes, lavandina líquida, lavandina en gel, Cream, Sarro Attack solo si hay sarro, esponja, fibra verde con cuidado, rejilla, pulverizador, cepillo sanitario y balde.",
+      cocina: "Cocina: detergente, esponja, rejilla, pulverizador, guantes y fibra verde solo donde no raye. Retirar residuos, limpiar, repasar/enjuagar y secar.",
+      residuos: "Residuos/tachos: guantes, bolsas 45x60, 70x50 o 90x110 según cesto, paño/rejilla, producto compatible. Lo dudoso no se tira sin consultar."
     };
     const output = checked.length ? base.concat(checked.map(key => map[key])) : [];
     els.moduleOutput.innerHTML = output.length
@@ -1074,7 +1077,7 @@
       renderApp();
     });
     els.startBtn.addEventListener("click", () => state.sections[0] && document.getElementById(state.sections[0].slug)?.scrollIntoView({ behavior: "smooth" }));
-    els.openChecklistBtn.addEventListener("click", () => document.getElementById("evaluacion-rapida")?.scrollIntoView({ behavior: "smooth" }));
+    els.openChecklistBtn.addEventListener("click", () => document.getElementById("pisos-residuos-cierre")?.scrollIntoView({ behavior: "smooth" }));
     els.trainingModeBtn.addEventListener("click", () => document.body.classList.toggle("training-mode"));
     els.adminOpenBtn.addEventListener("click", openAdminModal);
     els.closeAdminModal.addEventListener("click", closeAdminModal);

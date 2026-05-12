@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clean It | Método Operativo Clean It | Versión resumida</title>
-  <meta name="description" content="Método resumido de Clean It para capacitación operativa.">
+  <title>Clean It | Capacitación Operativa de Limpieza Institucional</title>
+  <meta name="description" content="Capacitación operativa Clean It: método 360, productos por sector, kits de trabajo, residuos, presencia profesional y EPP.">
   <link rel="icon" href="assets/cleanit-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=9.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=10.0.0">
 </head>
 <body>
   <div class="app-shell">
@@ -15,7 +15,7 @@
         <img src="assets/cleanit-icon.svg" alt="" class="brand-mark">
         <span>
           <strong>Clean It</strong>
-          <small>Método Operativo</small>
+          <small>Capacitación Operativa</small>
         </span>
       </a>
 
@@ -31,9 +31,9 @@
 
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-card profile-card">
-        <p class="eyebrow">Capacitación interna</p>
-        <h1>Método Clean It</h1>
-        <p>Versión breve para enseñar, repetir y controlar el servicio sin vueltas.</p>
+        <p class="eyebrow">Capacitación institucional</p>
+        <h1>Método Clean It 360</h1>
+        <p>Método, productos por sector, kits de trabajo, residuos, presencia profesional y EPP.</p>
       </div>
 
       <div class="search-box">
@@ -57,8 +57,8 @@
       <section class="hero" id="inicio">
         <div class="hero-copy">
           <p class="eyebrow">Capacitación operativa · Uso interno</p>
-          <h2>Método resumido para limpiar con estándar</h2>
-          <p>Una guía corta para capacitar operarios: misma secuencia, menos teoría y foco en ejecución real.</p>
+          <h2>Capacitación Clean It: método, productos y ejecución real</h2>
+          <p>Guía operativa para replicar el método Clean It en consorcios, oficinas, ascensores, escaleras, baños, cocinas y sectores comunes.</p>
           <div class="hero-actions">
             <button class="primary-button" id="startBtn" type="button">Empezar recorrido</button>
             <button class="secondary-button" id="openChecklistBtn" type="button">Ver cierre final</button>
@@ -67,10 +67,11 @@
         <div class="hero-panel" aria-label="Resumen del método">
           <div class="method-grid">
             <article><strong>1</strong><span>Observar</span></article>
-            <article><strong>2</strong><span>Preparar</span></article>
-            <article><strong>3</strong><span>Limpiar arriba</span></article>
-            <article><strong>4</strong><span>Piso al final</span></article>
-            <article><strong>5</strong><span>Controlar</span></article>
+            <article><strong>2</strong><span>Armar kit</span></article>
+            <article><strong>3</strong><span>Pared 1</span></article>
+            <article><strong>4</strong><span>Detalles</span></article>
+            <article><strong>5</strong><span>Piso final</span></article>
+            <article><strong>6</strong><span>Controlar</span></article>
           </div>
         </div>
       </section>
@@ -78,17 +79,20 @@
       <section class="decision-tool" aria-labelledby="decisionToolTitle">
         <div>
           <p class="eyebrow">Adaptación por servicio</p>
-          <h2 id="decisionToolTitle">Qué activar en este servicio</h2>
-          <p>Marcá lo que existe. La app resume el foco operativo sin cambiar la secuencia base.</p>
+          <h2 id="decisionToolTitle">Qué kit llevar hoy</h2>
+          <p>Marcá el sector o tarea. La app resume productos, herramientas y alertas para ejecutar sin improvisar.</p>
         </div>
         <div class="module-picker" id="modulePicker">
-          <label><input type="checkbox" value="altos"> Paredes / altos / palier</label>
-          <label><input type="checkbox" value="hall"> Hall de entrada</label>
+          <label><input type="checkbox" value="altos"> Paredes / techos / palier</label>
+          <label><input type="checkbox" value="hall"> Hall / acceso</label>
           <label><input type="checkbox" value="ascensor"> Ascensor</label>
           <label><input type="checkbox" value="escaleras"> Escaleras</label>
           <label><input type="checkbox" value="pisos"> Pisos / trapeado</label>
-          <label><input type="checkbox" value="residuos"> Residuos / tachos</label>
+          <label><input type="checkbox" value="vidrios"> Vidrios / espejos</label>
           <label><input type="checkbox" value="escritorios"> Escritorios / mesas</label>
+          <label><input type="checkbox" value="banos"> Baños</label>
+          <label><input type="checkbox" value="cocina"> Cocina</label>
+          <label><input type="checkbox" value="residuos"> Residuos / tachos</label>
         </div>
         <div class="module-output" id="moduleOutput">Seleccioná la tarea o sector para ver el kit recomendado.</div>
       </section>
@@ -264,8 +268,8 @@
   </template>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/config.js?v=9.0.0"></script>
-  <script src="js/manual-seed.js?v=9.0.0"></script>
-  <script src="js/app.js?v=9.0.0"></script>
+  <script src="js/config.js?v=10.0.0"></script>
+  <script src="js/manual-seed.js?v=10.0.0"></script>
+  <script src="js/app.js?v=10.0.0"></script>
 </body>
 </html>
