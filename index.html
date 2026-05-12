@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean It | Método Operativo Clean It | Versión resumida</title>
+  <meta name="description" content="Método resumido de Clean It para capacitación operativa.">
+  <link rel="icon" href="assets/cleanit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=9.0.0">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Inicio Clean It">
+        <img src="assets/cleanit-icon.svg" alt="" class="brand-mark">
+        <span>
+          <strong>Clean It</strong>
+          <small>Método Operativo</small>
+        </span>
+      </a>
+
+      <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="top-actions" aria-label="Acciones principales">
+        <button class="ghost-button" id="trainingModeBtn" type="button">Modo capacitación</button>
+        <button class="ghost-button" id="adminOpenBtn" type="button">Admin</button>
+      </nav>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-card profile-card">
+        <p class="eyebrow">Capacitación interna</p>
+        <h1>Método Clean It</h1>
+        <p>Versión breve para enseñar, repetir y controlar el servicio sin vueltas.</p>
+      </div>
+
+      <div class="search-box">
+        <label for="searchInput">Buscar en el manual</label>
+        <input id="searchInput" type="search" placeholder="Ej: baños, vidrios, ascensor..." autocomplete="off">
+      </div>
+
+      <div class="progress-card">
+        <div>
+          <span class="progress-number" id="progressNumber">0%</span>
+          <small>avance de lectura</small>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        <button class="text-button" id="resetProgressBtn" type="button">Reiniciar avance</button>
+      </div>
+
+      <nav class="section-nav" id="sectionNav" aria-label="Módulos del manual"></nav>
+    </aside>
+
+    <main class="content" id="mainContent" tabindex="-1">
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Capacitación operativa · Uso interno</p>
+          <h2>Método resumido para limpiar con estándar</h2>
+          <p>Una guía corta para capacitar operarios: misma secuencia, menos teoría y foco en ejecución real.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="startBtn" type="button">Empezar recorrido</button>
+            <button class="secondary-button" id="openChecklistBtn" type="button">Ver cierre final</button>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Resumen del método">
+          <div class="method-grid">
+            <article><strong>1</strong><span>Observar</span></article>
+            <article><strong>2</strong><span>Preparar</span></article>
+            <article><strong>3</strong><span>Limpiar arriba</span></article>
+            <article><strong>4</strong><span>Piso al final</span></article>
+            <article><strong>5</strong><span>Controlar</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="decision-tool" aria-labelledby="decisionToolTitle">
+        <div>
+          <p class="eyebrow">Adaptación por servicio</p>
+          <h2 id="decisionToolTitle">Qué activar en este servicio</h2>
+          <p>Marcá lo que existe. La app resume el foco operativo sin cambiar la secuencia base.</p>
+        </div>
+        <div class="module-picker" id="modulePicker">
+          <label><input type="checkbox" value="altos"> Paredes / altos / palier</label>
+          <label><input type="checkbox" value="hall"> Hall de entrada</label>
+          <label><input type="checkbox" value="ascensor"> Ascensor</label>
+          <label><input type="checkbox" value="escaleras"> Escaleras</label>
+          <label><input type="checkbox" value="pisos"> Pisos / trapeado</label>
+          <label><input type="checkbox" value="residuos"> Residuos / tachos</label>
+          <label><input type="checkbox" value="escritorios"> Escritorios / mesas</label>
+        </div>
+        <div class="module-output" id="moduleOutput">Seleccioná la tarea o sector para ver el kit recomendado.</div>
+      </section>
+
+      <section class="sections-container" id="sectionsContainer" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Panel privado</p>
+          <h2 id="adminModalTitle">Administración del manual</h2>
+        </div>
+        <button class="icon-button close-modal" id="closeAdminModal" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="auth-warning" id="supabaseWarning" hidden>
+        <strong>Supabase no está configurado.</strong>
+        Editá <code>js/config.js</code>, cargá la URL y anon key, y ejecutá <code>supabase/schema.sql</code> en Supabase.
+      </div>
+
+      <div id="authPanel" class="auth-panel">
+        <div class="auth-tabs" role="tablist" aria-label="Acceso administrador">
+          <button class="tab active" data-auth-tab="login" type="button">Ingresar</button>
+          <button class="tab" data-auth-tab="signup" type="button">Registrarme</button>
+          <button class="tab" data-auth-tab="recover" type="button">Restablecer</button>
+        </div>
+
+        <form class="auth-form active" id="loginForm">
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label>
+          <button class="primary-button" type="submit">Ingresar</button>
+        </form>
+
+        <form class="auth-form" id="signupForm">
+          <label>Nombre completo<input type="text" name="full_name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Contraseña<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+          <p class="microcopy">El primer usuario creado queda como super admin. Los siguientes quedan pendientes de aprobación.</p>
+          <button class="primary-button" type="submit">Crear usuario admin</button>
+        </form>
+
+        <form class="auth-form" id="recoverForm">
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <p class="microcopy">Recibirás un enlace para crear una nueva contraseña. El dominio debe estar autorizado en Supabase.</p>
+          <button class="primary-button" type="submit">Enviar enlace</button>
+        </form>
+
+        <form class="auth-form" id="passwordUpdateForm" hidden>
+          <label class="sr-only">Email<input type="email" name="email" autocomplete="username" tabindex="-1" aria-hidden="true"></label>
+          <label>Nueva contraseña<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+          <button class="primary-button" type="submit">Actualizar contraseña</button>
+        </form>
+      </div>
+
+      <div class="admin-dashboard" id="adminDashboard" hidden>
+        <div class="admin-status-card" id="adminStatusCard"></div>
+
+        <div class="admin-layout">
+          <nav class="admin-tabs" aria-label="Secciones admin">
+            <button class="tab active" data-admin-view="content" type="button">Contenido</button>
+            <button class="tab" data-admin-view="users" type="button">Usuarios</button>
+            <button class="tab" data-admin-view="seed" type="button">Carga inicial</button>
+            <button class="tab danger" id="logoutBtn" type="button">Salir</button>
+          </nav>
+
+          <section class="admin-view active" id="adminContentView">
+            <div class="admin-grid">
+              <div class="admin-card">
+                <div class="card-header-row">
+                  <h3>Secciones</h3>
+                  <button class="secondary-button small" id="newSectionBtn" type="button">Nueva sección</button>
+                </div>
+                <div class="admin-list" id="sectionAdminList"></div>
+              </div>
+
+              <div class="admin-card">
+                <h3 id="sectionFormTitle">Editar sección</h3>
+                <form id="sectionForm" class="editor-form">
+                  <input type="hidden" name="id">
+                  <label>Título<input type="text" name="title" required></label>
+                  <label>Slug<input type="text" name="slug" required></label>
+                  <label>Ícono / sigla<input type="text" name="icon" maxlength="4" placeholder="360"></label>
+                  <label>Orden<input type="number" name="sort_order" min="0" step="1" value="0"></label>
+                  <label>Resumen<textarea name="summary" rows="4"></textarea></label>
+                  <label class="inline-check"><input type="checkbox" name="is_published" checked> Publicada</label>
+                  <div class="form-actions">
+                    <button class="primary-button" type="submit">Guardar sección</button>
+                    <button class="danger-button" id="deleteSectionBtn" type="button">Eliminar sección</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="admin-card span-2">
+                <div class="card-header-row">
+                  <h3>Pasos de la sección</h3>
+                  <button class="secondary-button small" id="newStepBtn" type="button">Nuevo paso</button>
+                </div>
+                <div class="admin-list horizontal" id="stepAdminList"></div>
+                <form id="stepForm" class="editor-form step-form">
+                  <input type="hidden" name="id">
+                  <input type="hidden" name="section_id">
+                  <label>Título<input type="text" name="title" required></label>
+                  <label>Orden<input type="number" name="sort_order" min="0" step="1" value="0"></label>
+                  <label>Explicación<textarea name="body" rows="5" required></textarea></label>
+                  <label>Bullets operativos <small>uno por línea</small><textarea name="bullets" rows="5"></textarea></label>
+                  <label>Alertas / errores críticos <small>uno por línea</small><textarea name="warnings" rows="3"></textarea></label>
+                  <label>Checklist del paso <small>uno por línea</small><textarea name="checklist" rows="4"></textarea></label>
+                  <div class="form-row">
+                    <label class="inline-check"><input type="checkbox" name="is_critical"> Paso crítico</label>
+                    <label class="inline-check"><input type="checkbox" name="is_published" checked> Publicado</label>
+                  </div>
+                  <div class="form-actions">
+                    <button class="primary-button" type="submit">Guardar paso</button>
+                    <button class="danger-button" id="deleteStepBtn" type="button">Eliminar paso</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-view" id="adminUsersView">
+            <div class="admin-card">
+              <h3>Administradores</h3>
+              <p class="microcopy">Aprobá usuarios nuevos, suspendé accesos o elevá a super admin solo cuando corresponda. Menos manos en producción, menos incendios.</p>
+              <div class="user-list" id="userList"></div>
+            </div>
+          </section>
+
+          <section class="admin-view" id="adminSeedView">
+            <div class="admin-card">
+              <h3>Cargar contenido base</h3>
+              <p>Usá esta opción después de correr el SQL y crear el primer super admin. Inserta en Supabase el manual base que ya ves en la app.</p>
+              <button class="primary-button" id="seedButton" type="button">Cargar / sincronizar manual base</button>
+              <p class="microcopy">La carga inicial usa slugs únicos. Si una sección ya existe, actualiza sus datos básicos y recrea los pasos del módulo para evitar duplicados.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <template id="sectionTemplate">
+    <article class="manual-section">
+      <header class="manual-section-header">
+        <div class="section-icon"></div>
+        <div>
+          <p class="eyebrow section-count"></p>
+          <h2></h2>
+          <p></p>
+        </div>
+      </header>
+      <div class="steps-list"></div>
+    </article>
+  </template>
+
+  <template id="stepTemplate">
+    <article class="step-card">
+      <div class="step-head">
+        <span class="step-number"></span>
+        <div>
+          <h3></h3>
+          <p class="step-body"></p>
+        </div>
+      </div>
+      <div class="step-detail"></div>
+      <button class="complete-button" type="button">Marcar como leído</button>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=9.0.0"></script>
+  <script src="js/manual-seed.js?v=9.0.0"></script>
+  <script src="js/app.js?v=9.0.0"></script>
+</body>
+</html>
